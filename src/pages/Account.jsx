@@ -272,13 +272,13 @@ export default function Account() {
             <h1 className="font-playfair font-semibold text-2xl text-mesa-navy">{user.name}</h1>
             <div className="flex items-center gap-2 mt-1">
               <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-dm font-semibold ${
-                user.tier === 'Ahlan' ? 'bg-mesa-gold text-white' :
-                user.tier === 'Sadiq' ? 'bg-mesa-teal text-white' :
+                user.tier === 'Family' ? 'bg-mesa-gold text-white' :
+                user.tier === 'Friend' ? 'bg-mesa-teal text-white' :
                 'bg-gray-200 text-gray-600'
               }`}>
-                {user.tier === 'Ahlan' && '✦ '}
-                {user.tier === 'Sadiq' && '◈ '}
-                {user.tier === 'Dayf' && '○ '}
+                {user.tier === 'Family' && '✦ '}
+                {user.tier === 'Friend' && '◈ '}
+                {user.tier === 'Guest' && '○ '}
                 {user.tier}
               </span>
               <span className="font-dm text-sm text-gray-500">{user.points} pts</span>
@@ -320,7 +320,7 @@ export default function Account() {
             </div>
             <div className="flex items-center justify-between">
               <span className="font-dm text-sm text-gray-500">Current tier</span>
-              <span className="font-dm text-sm font-semibold text-mesa-navy">{user.tier || 'Dayf'}</span>
+              <span className="font-dm text-sm font-semibold text-mesa-navy">{user.tier || 'Guest'}</span>
             </div>
           </div>
 

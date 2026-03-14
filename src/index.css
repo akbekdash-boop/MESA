@@ -97,6 +97,11 @@
     animation: fadeIn 0.3s ease forwards;
   }
 
+  @keyframes scanLine {
+    0%   { top: 0 }
+    100% { top: 100% }
+  }
+
   .tab-indicator {
     transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
   }

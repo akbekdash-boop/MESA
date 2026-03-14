@@ -5,9 +5,13 @@ import HomeLoyalty from './pages/HomeLoyalty'
 import MenuDiscovery from './pages/MenuDiscovery'
 import Reservations from './pages/Reservations'
 import Account from './pages/Account'
+import Admin from './pages/Admin'
+import QRSheet from './components/QRSheet'
+import TierSheet from './components/TierSheet'
+import MesaCardSheet from './components/MesaCardSheet'
 
 function AppShell() {
-  const { activeTab, isLoggedIn, setActiveTab } = useApp()
+  const { activeTab, isLoggedIn, setActiveTab, currentSheet, sheetData, closeSheet } = useApp()
 
   // Redirect unauthenticated users away from protected tabs
   useEffect(() => {
@@ -21,22 +25,21 @@ function AppShell() {
       return <Account key="account" />
     }
     switch (activeTab) {
-      case 'home': return <HomeLoyalty key="home" />
-      case 'menu': return <MenuDiscovery key="menu" />
+      case 'home':    return <HomeLoyalty key="home" />
+      case 'menu':    return <MenuDiscovery key="menu" />
       case 'reserve': return <Reservations key="reserve" />
       case 'account': return <Account key="account" />
-      default: return <HomeLoyalty key="home" />
+      default:        return <HomeLoyalty key="home" />
     }
   }
 
   return (
-    /* Phone frame wrapper — centers on desktop with phone-like shadow */
     <div className="min-h-screen bg-mesa-navy flex items-center justify-center p-0 sm:p-6">
       <div
         className="relative w-full sm:max-w-[430px] sm:h-[900px] bg-mesa-cream overflow-hidden flex flex-col sm:rounded-[40px] sm:shadow-[0_24px_80px_rgba(0,0,0,0.4)]"
         style={{ height: 'var(--app-height, 100vh)' }}
       >
-        {/* Status bar — decorative on mobile */}
+        {/* Status bar */}
         <div className="flex-shrink-0 h-10 bg-mesa-cream flex items-center justify-between px-6 sm:rounded-t-[40px]">
           <span className="font-dm text-xs text-mesa-navy/50 font-medium">9:41</span>
           <div className="flex items-center gap-1.5">
@@ -51,8 +54,13 @@ function AppShell() {
           {renderPage()}
         </main>
 
-        {/* Bottom tab bar — always visible when logged in */}
+        {/* Bottom tab bar */}
         {isLoggedIn && <BottomTabBar />}
+
+        {/* Bottom sheets — position:absolute, contained within phone frame */}
+        {currentSheet === 'qr' && <QRSheet onClose={closeSheet} />}
+        {currentSheet === 'tiers' && <TierSheet onClose={closeSheet} />}
+        {currentSheet === 'mesaCard' && <MesaCardSheet onClose={closeSheet} />}
       </div>
     </div>
   )
@@ -60,7 +68,6 @@ function AppShell() {
 
 export default function App() {
   useEffect(() => {
-    // Set CSS variable for real mobile viewport height
     const setHeight = () => {
       document.documentElement.style.setProperty('--app-height', `${window.innerHeight}px`)
     }
@@ -68,6 +75,11 @@ export default function App() {
     window.addEventListener('resize', setHeight)
     return () => window.removeEventListener('resize', setHeight)
   }, [])
+
+  // Admin panel at /admin — rendered outside customer AppProvider
+  if (window.location.pathname === '/admin') {
+    return <Admin />
+  }
 
   return (
     <AppProvider>
