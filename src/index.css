@@ -3,6 +3,17 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --bg: #0F1117;
+    --surface: #1A1D27;
+    --gold: #C9A84C;
+    --gold-muted: #8A6E35;
+    --text-primary: #F0EAD6;
+    --text-secondary: #7A7A8A;
+    --accent-green: #4A7C59;
+    --border: rgba(201, 168, 76, 0.15);
+  }
+
   * {
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
@@ -10,19 +21,15 @@
   }
 
   html, body {
-    background-color: #1B2F6E;
+    background-color: #0F1117;
     overscroll-behavior: none;
+    color: #F0EAD6;
   }
 
   body {
     font-family: 'DM Sans', system-ui, sans-serif;
   }
 
-  input, textarea, select {
-    font-family: 'DM Sans', system-ui, sans-serif;
-  }
-
-  /* Custom scrollbar */
   ::-webkit-scrollbar {
     display: none;
   }
@@ -34,11 +41,15 @@
 }
 
 @layer utilities {
-  .font-playfair {
-    font-family: 'Playfair Display', Georgia, serif;
+  .font-arabic {
+    font-family: 'Noto Naskh Arabic', serif;
   }
 
-  .font-dm {
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-body {
     font-family: 'DM Sans', system-ui, sans-serif;
   }
 
@@ -46,37 +57,56 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  .text-gold {
+    color: #C9A84C;
   }
 
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+  .text-gold-muted {
+    color: #8A6E35;
+  }
+
+  .bg-surface {
+    background-color: #1A1D27;
+  }
+
+  .bg-bg {
+    background-color: #0F1117;
+  }
+
+  .border-gold {
+    border-color: rgba(201, 168, 76, 0.15);
   }
 }
 
 @layer components {
-  .mesa-card {
-    @apply bg-white rounded-2xl shadow-mesa;
+  .mizan-card {
+    @apply bg-surface rounded-2xl border border-[rgba(201,168,76,0.15)] p-4;
   }
 
-  .mesa-btn-primary {
-    @apply bg-mesa-navy text-mesa-cream font-dm font-semibold rounded-2xl py-3.5 px-6 text-base transition-all active:scale-95;
+  .gold-pill {
+    @apply bg-[rgba(201,168,76,0.15)] text-gold text-xs px-2.5 py-1 rounded-full font-body font-medium;
   }
 
-  .mesa-btn-coral {
-    @apply bg-mesa-coral text-white font-dm font-semibold rounded-2xl py-3.5 px-6 text-base transition-all active:scale-95;
+  .prayer-pill {
+    @apply text-xs px-3 py-1.5 rounded-full font-body font-medium transition-all duration-300 select-none cursor-pointer;
+  }
+
+  .prayer-pill-empty {
+    @apply border border-[rgba(201,168,76,0.2)] text-[#7A7A8A];
+  }
+
+  .prayer-pill-done {
+    @apply bg-[rgba(201,168,76,0.2)] text-gold border border-[rgba(201,168,76,0.4)];
   }
 
   .page-enter {
-    animation: pageEnter 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    animation: settle 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
   }
 
-  @keyframes pageEnter {
+  @keyframes settle {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
@@ -84,25 +114,29 @@
     }
   }
 
-  .count-up {
-    animation: countUp 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  @keyframes pulseGold {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  .pulse-gold {
+    animation: pulseGold 2s ease-in-out infinite;
   }
 
-  .fade-in {
-    animation: fadeIn 0.3s ease forwards;
+  @keyframes glowGold {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0); }
+    50% { box-shadow: 0 0 24px 4px rgba(201, 168, 76, 0.2); }
   }
 
-  @keyframes scanLine {
-    0%   { top: 0 }
-    100% { top: 100% }
+  .glow-gold {
+    animation: glowGold 2s ease-in-out infinite;
   }
 
-  .tab-indicator {
-    transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  .gold-btn {
+    @apply w-full bg-gold text-bg font-body font-semibold py-3.5 rounded-2xl transition-all active:scale-95 text-base;
+  }
+
+  .gold-btn-outline {
+    @apply w-full border border-[rgba(201,168,76,0.4)] text-gold font-body font-medium py-3.5 rounded-2xl transition-all active:scale-95 text-base;
   }
 }
