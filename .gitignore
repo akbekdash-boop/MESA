@@ -4,3 +4,8 @@ dist/
 *.local
 .env
 .env.local
+/.next/
+/out/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
