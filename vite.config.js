@@ -9,11 +9,11 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Mesa by The Bey Cook',
-        short_name: 'Mesa',
-        description: 'Lebanese restaurant in Cascais — Tawlet Rewards, Menu & Reservations',
-        theme_color: '#1B2F6E',
-        background_color: '#FDF0E6',
+        name: 'Mizan · ميزان',
+        short_name: 'Mizan',
+        description: 'A calm daily Islamic rhythm app — prayer times, Quran & duas',
+        theme_color: '#0F1117',
+        background_color: '#0F1117',
         display: 'standalone',
         orientation: 'portrait',
         icons: [

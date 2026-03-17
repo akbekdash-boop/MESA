@@ -4,25 +4,42 @@ export default {
   theme: {
     extend: {
       colors: {
-        'mesa-cream': '#FDF0E6',
-        'mesa-navy': '#1B2F6E',
-        'mesa-coral': '#E8593C',
-        'mesa-gold': '#F2A623',
-        'mesa-teal': '#1D9E75',
-        'mesa-white': '#FFFFFF',
+        bg: '#0F1117',
+        surface: '#1A1D27',
+        gold: '#C9A84C',
+        'gold-muted': '#8A6E35',
+        'text-primary': '#F0EAD6',
+        'text-secondary': '#7A7A8A',
+        'accent-green': '#4A7C59',
+        border: 'rgba(201,168,76,0.15)',
       },
       fontFamily: {
-        playfair: ['"Playfair Display"', 'Georgia', 'serif'],
-        dm: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        arabic: ['"Noto Naskh Arabic"', 'serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        body: ['"DM Sans"', 'system-ui', 'sans-serif'],
+      },
+      animation: {
+        'pulse-gold': 'pulseGold 2s ease-in-out infinite',
+        'fade-in': 'fadeIn 0.5s ease forwards',
+        'settle': 'settle 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards',
+      },
+      keyframes: {
+        pulseGold: {
+          '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+          '50%': { opacity: '1', transform: 'scale(1.15)' },
+        },
+        fadeIn: {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+        settle: {
+          from: { opacity: '0', transform: 'translateY(12px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
       },
       borderRadius: {
-        '2xl': '20px',
+        '2xl': '16px',
         '3xl': '24px',
-      },
-      boxShadow: {
-        'mesa': '0 4px 24px rgba(27, 47, 110, 0.08)',
-        'mesa-lg': '0 8px 32px rgba(27, 47, 110, 0.12)',
-        'mesa-card': '0 2px 16px rgba(232, 89, 60, 0.08)',
       },
     },
   },
